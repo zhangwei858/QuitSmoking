@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#2E7D32">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="戒烟打卡">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="戒烟打卡">
+    <meta name="msapplication-TileColor" content="#2E7D32">
+    <meta name="msapplication-navbutton-color" content="#2E7D32">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="apple-touch-icon" href="/icons/icon-192x192.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192x192.png">
+    <title>戒烟打卡 - 每一天都是新的开始</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- Loading Screen -->
+        <div id="loading-screen" class="loading-screen">
+            <div class="loading-content">
+                <div class="loading-icon">
+                    <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+                        <circle cx="40" cy="40" r="36" stroke="#4CAF50" stroke-width="4" stroke-linecap="round" stroke-dasharray="226" stroke-dashoffset="226" class="loading-circle">
+                            <animate attributeName="stroke-dashoffset" dur="2s" values="226;0" repeatCount="indefinite"/>
+                            <animate attributeName="stroke-dashoffset" dur="2s" values="226;0" repeatCount="indefinite"/>
+                        </circle>
+                        <path d="M28 40 L36 48 L52 32" stroke="#4CAF50" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class="loading-check">
+                            <animate attributeName="stroke-dasharray" dur="0.6s" values="0;40" begin="0.8s" fill="freeze"/>
+                        </path>
+                    </svg>
+                </div>
+                <p class="loading-text">正在加载...</p>
+            </div>
+        </div>
+
+        <!-- Pages Container -->
+        <div id="pages-container">
+            <!-- Home Page (Dashboard) -->
+            <section id="page-home" class="page active">
+                <div class="page-header">
+                    <div class="header-content">
+                        <p class="app-greeting">👋 你好，<strong id="home-username">云卷云舒</strong></p>
+                        <h1 class="app-title">戒烟打卡</h1>
+                        <p class="app-subtitle">每一天都是新的开始</p>
+                    </div>
+                    <div class="header-decoration">
+                        <div class="decoration-circle"></div>
+                        <div class="decoration-circle"></div>
+                    </div>
+                </div>
+
+                <div class="page-content">
+                    <!-- Quit Timer Card -->
+                    <div class="card timer-card">
+                        <div class="timer-header">
+                            <span class="timer-label">已戒烟</span>
+                            <span class="timer-badge" id="streak-badge">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
+                                </svg>
+                                连续 <span id="streak-count">28</span> 天
+                            </span>
+                        </div>
+                        <div class="timer-display">
+                            <div class="timer-main">
+                                <span class="timer-number" id="days-count">28</span>
+                                <span class="timer-unit">天</span>
+                            </div>
+                            <div class="timer-details">
+                                <div class="timer-detail">
+                                    <span class="detail-value" id="hours-count">14</span>
+                                    <span class="detail-label">小时</span>
+                                </div>
+                                <div class="timer-separator">:</div>
+                                <div class="timer-detail">
+                                    <span class="detail-value" id="minutes-count">32</span>
+                                    <span class="detail-label">分钟</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="timer-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progress-fill" style="width: 28%;"></div>
+                            </div>
+                            <div class="progress-milestone">
+                                <span>下一里程碑: <strong id="next-milestone-days">2</strong> 天</span>
+                                <span class="milestone-name">满月战士 🏆</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Stats -->
+                    <div class="stats-grid">
+                        <div class="stat-card savings">
+                            <div class="stat-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <path d="M12 6v12M8 10h8M8 14h8"/>
+                                </svg>
+                            </div>
+                            <div class="stat-content">
+                                <span class="stat-value">¥<span id="total-saved">1,680</span></span>
+                                <span class="stat-label">已节省</span>
+                            </div>
+                        </div>
+                        <div class="stat-card avoided">
+                            <div class="stat-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M18 6L6 18M6 6l12 12"/>
+                                </svg>
+                            </div>
+                            <div class="stat-content">
+                                <span class="stat-value"><span id="avoided-count">560</span> 支</span>
+                                <span class="stat-label">避免吸食</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Today's Check-in -->
+                    <div class="card checkin-card">
+                        <div class="checkin-header">
+                            <div class="checkin-date">
+                                <span class="date-day" id="today-day">28</span>
+                                <div class="date-info">
+                                    <span class="date-weekday" id="today-weekday">星期日</span>
+                                    <span class="date-month" id="today-month">2024年1月</span>
+                                </div>
+                            </div>
+                            <div class="checkin-status" id="checkin-status">
+                                <span class="status-dot"></span>
+                                <span class="status-text">已打卡</span>
+                            </div>
+                        </div>
+                        <button class="checkin-button" id="checkin-btn">
+                            <span class="button-icon">
+                                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                    <polyline points="20 6 9 17 4 12"/>
+                                </svg>
+                            </span>
+                            <span class="button-text">今日打卡</span>
+                        </button>
+                        <p class="checkin-hint" id="checkin-hint">点击按钮完成今日打卡</p>
+                    </div>
+
+                    <!-- Daily Quote -->
+                    <div class="card quote-card" id="quote-card">
+                        <div class="quote-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z"/>
+                            </svg>
+                        </div>
+                        <p class="quote-text" id="daily-quote">戒烟不是放弃，而是选择更好的生活。</p>
+                        <button class="quote-refresh" id="quote-refresh">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M1 4v6h6M23 20v-6h-6"/>
+                                <path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Health Progress -->
+                    <div class="card health-card">
+                        <h3 class="card-title">
+                            <span class="title-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                                </svg>
+                            </span>
+                            身体正在恢复中
+                        </h3>
+                        <div class="health-timeline" id="health-timeline">
+                            <div class="health-item completed">
+                                <div class="health-marker"></div>
+                                <div class="health-content">
+                                    <span class="health-time">20分钟</span>
+                                    <span class="health-desc">血压和脉搏恢复正常</span>
+                                </div>
+                            </div>
+                            <div class="health-item completed">
+                                <div class="health-marker"></div>
+                                <div class="health-content">
+                                    <span class="health-time">8小时</span>
+                                    <span class="health-desc">血液氧气水平恢复正常</span>
+                                </div>
+                            </div>
+                            <div class="health-item completed">
+                                <div class="health-marker"></div>
+                                <div class="health-content">
+                                    <span class="health-time">24小时</span>
+                                    <span class="health-desc">心脏病风险开始下降</span>
+                                </div>
+                            </div>
+                            <div class="health-item active">
+                                <div class="health-marker"></div>
+                                <div class="health-content">
+                                    <span class="health-time">2-12周</span>
+                                    <span class="health-desc">血液循环改善，肺功能提升</span>
+                                </div>
+                            </div>
+                            <div class="health-item">
+                                <div class="health-marker"></div>
+                                <div class="health-content">
+                                    <span class="health-time">1年</span>
+                                    <span class="health-desc">心脏病风险降至一半</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Calendar Page -->
+            <section id="page-calendar" class="page">
+                <div class="page-header calendar-header">
+                    <h1 class="page-title">打卡日历</h1>
+                    <div class="calendar-nav">
+                        <button class="nav-btn" id="prev-month">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M15 18l-6-6 6-6"/>
+                            </svg>
+                        </button>
+                        <span class="current-month" id="current-month">2024年1月</span>
+                        <button class="nav-btn" id="next-month">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M9 18l6-6-6-6"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="page-content">
+                    <!-- Calendar Stats -->
+                    <div class="calendar-stats">
+                        <div class="calendar-stat">
+                            <span class="stat-number" id="month-streak">28</span>
+                            <span class="stat-label">连续打卡</span>
+                        </div>
+                        <div class="calendar-stat">
+                            <span class="stat-number" id="month-rate">100%</span>
+                            <span class="stat-label">本月打卡率</span>
+                        </div>
+                        <div class="calendar-stat">
+                            <span class="stat-number" id="month-total">28</span>
+                            <span class="stat-label">本月天数</span>
+                        </div>
+                    </div>
+
+                    <!-- Calendar Grid -->
+                    <div class="card calendar-card">
+                        <div class="calendar-weekdays">
+                            <span>一</span>
+                            <span>二</span>
+                            <span>三</span>
+                            <span>四</span>
+                            <span>五</span>
+                            <span>六</span>
+                            <span>日</span>
+                        </div>
+                        <div class="calendar-grid" id="calendar-grid">
+                            <!-- Calendar days will be generated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Recent Check-ins -->
+                    <div class="card recent-card">
+                        <h3 class="card-title">
+                            <span class="title-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <polyline points="12 6 12 12 16 14"/>
+                                </svg>
+                            </span>
+                            最近打卡
+                        </h3>
+                        <div class="recent-list" id="recent-list">
+                            <!-- Recent check-ins will be generated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Smoking Log Page -->
+            <section id="page-smoking" class="page">
+                <div class="page-header smoking-header">
+                    <h1 class="page-title">吸烟记录</h1>
+                    <p class="page-subtitle">诚实记录，才能更好地戒除</p>
+                </div>
+
+                <div class="page-content">
+                    <!-- Quick Log Button -->
+                    <div class="card quick-log-card">
+                        <div class="quick-log-top">
+                            <div class="quick-log-info">
+                                <span class="quick-log-label">今日已吸</span>
+                                <span class="quick-log-count" id="smoking-today-count">0</span>
+                                <span class="quick-log-unit">支</span>
+                            </div>
+                            <button class="quick-log-btn" id="smoking-log-btn">
+                                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                    <line x1="12" y1="5" x2="12" y2="19"/>
+                                    <line x1="5" y1="12" x2="19" y2="12"/>
+                                </svg>
+                                <span>记录一支</span>
+                            </button>
+                        </div>
+                        <div class="quick-log-note">
+                            <input type="text" class="log-note-input" id="smoking-note-input" placeholder="必填：填写吸烟原因，如压力大、饭后、社交等...">
+                        </div>
+                    </div>
+
+                    <!-- Stats Cards -->
+                    <div class="smoking-stats-grid">
+                        <div class="smoking-stat-card">
+                            <span class="smoking-stat-value" id="smoking-stat-total">0</span>
+                            <span class="smoking-stat-label">近30天总计</span>
+                        </div>
+                        <div class="smoking-stat-card">
+                            <span class="smoking-stat-value" id="smoking-stat-days">0</span>
+                            <span class="smoking-stat-label">吸烟天数</span>
+                        </div>
+                        <div class="smoking-stat-card">
+                            <span class="smoking-stat-value smoking-stat-good" id="smoking-stat-clean">30</span>
+                            <span class="smoking-stat-label">无烟天数</span>
+                        </div>
+                    </div>
+
+                    <!-- Daily Trend Chart -->
+                    <div class="card chart-card">
+                        <h3 class="card-title">
+                            <span class="title-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+                                </svg>
+                            </span>
+                            近7天趋势
+                        </h3>
+                        <div class="chart-container" id="smoking-chart">
+                            <div class="chart-bars" id="chart-bars">
+                                <!-- Generated by JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hourly Distribution -->
+                    <div class="card hour-card">
+                        <h3 class="card-title">
+                            <span class="title-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <polyline points="12 6 12 12 16 14"/>
+                                </svg>
+                            </span>
+                            时段分布
+                        </h3>
+                        <div class="hour-chart" id="hour-chart">
+                            <!-- Generated by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Recent Logs -->
+                    <div class="card logs-card">
+                        <h3 class="card-title">
+                            <span class="title-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                    <polyline points="14 2 14 8 20 8"/>
+                                    <line x1="16" y1="13" x2="8" y2="13"/>
+                                    <line x1="16" y1="17" x2="8" y2="17"/>
+                                </svg>
+                            </span>
+                            最近记录
+                        </h3>
+                        <div class="logs-list" id="smoking-logs-list">
+                            <!-- Generated by JS -->
+                        </div>
+                        <div class="logs-empty" id="smoking-logs-empty">
+                            <span class="empty-icon">🚭</span>
+                            <p>暂无吸烟记录</p>
+                            <p class="empty-hint">继续保持，你做得很棒！</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Warning Stories Page -->
+            <section id="page-stories" class="page">
+                <div class="page-header stories-header">
+                    <h1 class="page-title">警钟长鸣</h1>
+                    <p class="page-subtitle">每一支烟，都在偷走你的未来</p>
+                </div>
+
+                <div class="page-content">
+                    <div id="stories-container"></div>
+                </div>
+            </section>
+
+            <!-- My Page -->
+            <section id="page-my" class="page">
+                <div class="page-header my-header">
+                    <div class="profile-section">
+                        <div class="profile-avatar">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                            </svg>
+                        </div>
+                        <div class="profile-info">
+                            <h2 class="profile-name">云卷云舒</h2>
+                            <p class="profile-status">坚持就是胜利</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="page-content">
+                    <!-- Settings Card -->
+                    <div class="card settings-card">
+                        <h3 class="card-title">
+                            <span class="title-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="3"/>
+                                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                                </svg>
+                            </span>
+                            戒烟设置
+                        </h3>
+                        <div class="settings-list">
+                            <div class="setting-item">
+                                <label class="setting-label">
+                                    <span class="label-text">戒烟日期</span>
+                                    <span class="label-desc">开始戒烟的第一天</span>
+                                </label>
+                                <input type="date" class="setting-input" id="setting-quit-date" value="2024-01-01">
+                            </div>
+                            <div class="setting-item">
+                                <label class="setting-label">
+                                    <span class="label-text">每日消费</span>
+                                    <span class="label-desc">戒烟前每天吸烟花费</span>
+                                </label>
+                                <div class="setting-input-group">
+                                    <span class="input-prefix">¥</span>
+                                    <input type="number" class="setting-input" id="setting-daily-cost" value="30" min="0" step="1">
+                                </div>
+                            </div>
+                            <div class="setting-item">
+                                <label class="setting-label">
+                                    <span class="label-text">每日吸烟量</span>
+                                    <span class="label-desc">戒烟前每天吸食支数</span>
+                                </label>
+                                <div class="setting-input-group">
+                                    <input type="number" class="setting-input" id="setting-daily-consumption" value="20" min="0" step="1">
+                                    <span class="input-suffix">支/天</span>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="save-button" id="save-settings">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+                                <polyline points="17 21 17 13 7 13 7 21"/>
+                                <polyline points="7 3 7 8 15 8"/>
+                            </svg>
+                            <span id="save-settings-text">保存设置</span>
+                        </button>
+                    </div>
+
+                    <!-- Badges Section -->
+                    <div class="card badges-card">
+                        <h3 class="card-title">
+                            <span class="title-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
+                                </svg>
+                            </span>
+                            我的成就
+                            <span class="title-count" id="badges-count">3/8</span>
+                        </h3>
+                        <div class="badges-grid" id="badges-grid">
+                            <!-- Badges will be generated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Data Management -->
+                    <div class="card data-card">
+                        <h3 class="card-title">
+                            <span class="title-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                    <polyline points="17 8 12 3 7 8"/>
+                                    <line x1="12" y1="3" x2="12" y2="15"/>
+                                </svg>
+                            </span>
+                            数据管理
+                        </h3>
+                        <div class="data-actions">
+                            <button class="data-button" id="export-data">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                    <polyline points="7 10 12 15 17 10"/>
+                                    <line x1="12" y1="15" x2="12" y2="3"/>
+                                </svg>
+                                导出数据
+                            </button>
+                            <button class="data-button" id="import-data">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                    <polyline points="17 8 12 3 7 8"/>
+                                    <line x1="12" y1="3" x2="12" y2="15"/>
+                                </svg>
+                                导入数据
+                            </button>
+                            <button class="data-button danger" id="reset-data">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="3 6 5 6 21 6"/>
+                                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                                    <line x1="10" y1="11" x2="10" y2="17"/>
+                                    <line x1="14" y1="11" x2="14" y2="17"/>
+                                </svg>
+                                重置数据
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- App Info -->
+                    <div class="app-info">
+                        <p class="app-version">戒烟打卡 v1.4</p>
+                        <p class="app-copyright">为自己加油 💪</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav" id="bottom-nav">
+            <a href="#/home" class="nav-item active" data-page="home">
+                <svg class="nav-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                    <polyline points="9 22 9 12 15 12 15 22"/>
+                </svg>
+                <span class="nav-text">首页</span>
+            </a>
+            <a href="#/smoking" class="nav-item" data-page="smoking">
+                <svg class="nav-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 6L6 18M6 6l12 12"/>
+                </svg>
+                <span class="nav-text">吸烟</span>
+            </a>
+            <a href="#/stories" class="nav-item" data-page="stories">
+                <svg class="nav-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                    <line x1="12" y1="9" x2="12" y2="13"/>
+                    <line x1="12" y1="17" x2="12.01" y2="17"/>
+                </svg>
+                <span class="nav-text">警示</span>
+            </a>
+            <a href="#/calendar" class="nav-item" data-page="calendar">
+                <svg class="nav-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                    <line x1="16" y1="2" x2="16" y2="6"/>
+                    <line x1="8" y1="2" x2="8" y2="6"/>
+                    <line x1="3" y1="10" x2="21" y2="10"/>
+                </svg>
+                <span class="nav-text">日历</span>
+            </a>
+            <a href="#/my" class="nav-item" data-page="my">
+                <svg class="nav-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                    <circle cx="12" cy="7" r="4"/>
+                </svg>
+                <span class="nav-text">我的</span>
+            </a>
+        </nav>
+
+        <!-- Modal: Badge Unlock -->
+        <div class="modal" id="badge-modal">
+            <div class="modal-content badge-modal-content">
+                <div class="badge-unlock-animation">
+                    <div class="badge-unlock-icon" id="unlocked-badge-icon">🏆</div>
+                    <div class="badge-unlock-rays"></div>
+                </div>
+                <h2 class="badge-unlock-title">恭喜获得新徽章!</h2>
+                <p class="badge-unlock-name" id="unlocked-badge-name">满月战士</p>
+                <p class="badge-unlock-desc" id="unlocked-badge-desc">连续戒烟30天，你已经坚持了一个月！</p>
+                <button class="modal-close-btn" id="close-badge-modal">太棒了!</button>
+            </div>
+        </div>
+
+        <!-- Modal: Confirm -->
+        <div class="modal" id="confirm-modal">
+            <div class="modal-content confirm-modal-content">
+                <h3 class="confirm-title" id="confirm-title">确认操作</h3>
+                <p class="confirm-message" id="confirm-message">确定要执行此操作吗？</p>
+                <div class="confirm-actions">
+                    <button class="confirm-btn cancel" id="confirm-cancel">取消</button>
+                    <button class="confirm-btn confirm" id="confirm-ok">确定</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast Notification -->
+        <div class="toast" id="toast">
+            <span class="toast-message" id="toast-message">操作成功</span>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/state.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

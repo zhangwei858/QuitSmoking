@@ -1,0 +1,13 @@
+*.apk
+build/
+.gradle/
+local.properties
+.DS_Store
+*.tmp
+*.iml
+.idea/
+gradle/wrapper/dists/
+caches/
+wrapper/dists/
+daemon/
+native/
